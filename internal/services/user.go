@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"time"
 
-	"golang-gin-api/internal/config"
-	"golang-gin-api/internal/database"
-	"golang-gin-api/internal/models"
-	"golang-gin-api/internal/utils"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/database"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/models"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/utils"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"

@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"strings"
 
-	"golang-gin-api/internal/models"
-	"golang-gin-api/internal/utils"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/models"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/utils"
 
 	"github.com/gin-gonic/gin"
 )

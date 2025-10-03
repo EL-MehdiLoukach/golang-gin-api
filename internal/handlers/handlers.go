@@ -4,14 +4,13 @@ import (
 	"context"
 	"fmt"
 	"net/http"
-	"strconv"
 	"time"
 
-	"golang-gin-api/internal/auth"
-	"golang-gin-api/internal/config"
-	"golang-gin-api/internal/models"
-	"golang-gin-api/internal/services"
-	"golang-gin-api/internal/utils"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/auth"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/models"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/services"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/utils"
 
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -548,7 +547,7 @@ func (h *Handlers) GetUserByEmail(c *gin.Context) {
 func (h *Handlers) getPaginationParams(c *gin.Context) (int, int) {
 	page := utils.ParseInt(c.DefaultQuery("page", "1"), 1)
 	limit := utils.ParseInt(c.DefaultQuery("limit", "10"), 10)
-	
+
 	// Ensure minimum values
 	if page < 1 {
 		page = 1
@@ -559,7 +558,7 @@ func (h *Handlers) getPaginationParams(c *gin.Context) (int, int) {
 	if limit > 100 {
 		limit = 100
 	}
-	
+
 	return page, limit
 }
 
@@ -569,11 +568,11 @@ func (h *Handlers) getUserID(c *gin.Context) (primitive.ObjectID, error) {
 	if !exists {
 		return primitive.NilObjectID, fmt.Errorf("user not authenticated")
 	}
-	
+
 	id, ok := userID.(primitive.ObjectID)
 	if !ok {
 		return primitive.NilObjectID, fmt.Errorf("invalid user ID type")
 	}
-	
+
 	return id, nil
 }

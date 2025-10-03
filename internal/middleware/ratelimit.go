@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"golang-gin-api/internal/config"
-	"golang-gin-api/internal/models"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/models"
 
 	"github.com/gin-gonic/gin"
 	"golang.org/x/time/rate"

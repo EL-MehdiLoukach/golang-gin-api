@@ -9,8 +9,8 @@ import (
 	"net/url"
 	"time"
 
-	"golang-gin-api/internal/config"
-	"golang-gin-api/internal/models"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/models"
 )
 
 // WeatherService handles weather-related operations
@@ -151,7 +151,7 @@ func (s *WeatherService) ValidateWeatherRequest(req *models.WeatherRequest) erro
 // buildCurrentWeatherURL builds the OpenWeatherMap current weather API URL
 func (s *WeatherService) buildCurrentWeatherURL(req *models.WeatherRequest) (string, error) {
 	baseURL := s.config.OpenWeather.BaseURL + "/weather"
-	
+
 	params := url.Values{}
 	params.Add("appid", s.config.OpenWeather.APIKey)
 
@@ -181,7 +181,7 @@ func (s *WeatherService) buildCurrentWeatherURL(req *models.WeatherRequest) (str
 // buildForecastURL builds the OpenWeatherMap forecast API URL
 func (s *WeatherService) buildForecastURL(req *models.ForecastRequest) (string, error) {
 	baseURL := s.config.OpenWeather.BaseURL + "/forecast"
-	
+
 	params := url.Values{}
 	params.Add("appid", s.config.OpenWeather.APIKey)
 
@@ -234,12 +234,12 @@ func (s *WeatherService) convertCurrentWeatherResponse(owmResp *models.OpenWeath
 			Longitude: owmResp.Coord.Lon,
 		},
 		Current: models.CurrentWeather{
-			Temperature:   owmResp.Main.Temp,
-			FeelsLike:     owmResp.Main.FeelsLike,
-			Humidity:      owmResp.Main.Humidity,
-			Pressure:      float64(owmResp.Main.Pressure),
-			Visibility:    float64(owmResp.Visibility),
-			Condition:     condition,
+			Temperature: owmResp.Main.Temp,
+			FeelsLike:   owmResp.Main.FeelsLike,
+			Humidity:    owmResp.Main.Humidity,
+			Pressure:    float64(owmResp.Main.Pressure),
+			Visibility:  float64(owmResp.Visibility),
+			Condition:   condition,
 			Wind: models.WindInfo{
 				Speed:     owmResp.Wind.Speed,
 				Direction: owmResp.Wind.Deg,
@@ -295,7 +295,7 @@ func (s *WeatherService) convertForecastResponse(owmResp *models.OpenWeatherMapF
 	dayMap := make(map[string]*models.ForecastDay)
 	for _, entry := range owmResp.List {
 		date := time.Unix(entry.Dt, 0).Format("2006-01-02")
-		
+
 		if _, exists := dayMap[date]; !exists {
 			var condition models.WeatherCondition
 			if len(entry.Weather) > 0 {

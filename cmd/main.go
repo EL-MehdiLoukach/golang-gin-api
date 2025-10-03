@@ -10,13 +10,13 @@ import (
 	"syscall"
 	"time"
 
-	"golang-gin-api/internal/auth"
-	"golang-gin-api/internal/config"
-	"golang-gin-api/internal/database"
-	"golang-gin-api/internal/handlers"
-	"golang-gin-api/internal/middleware"
-	"golang-gin-api/internal/services"
-	"golang-gin-api/internal/utils"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/auth"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/database"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/handlers"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/middleware"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/services"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/utils"
 
 	"github.com/gin-gonic/gin"
 )

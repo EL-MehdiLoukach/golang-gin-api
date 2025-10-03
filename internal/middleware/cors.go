@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
 
 	"github.com/gin-gonic/gin"
 )

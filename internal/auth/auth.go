@@ -5,10 +5,10 @@ import (
 	"errors"
 	"fmt"
 
-	"golang-gin-api/internal/config"
-	"golang-gin-api/internal/models"
-	"golang-gin-api/internal/services"
-	"golang-gin-api/internal/utils"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/config"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/models"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/services"
+	"github.com/EL-MehdiLoukach/golang-gin-api/internal/utils"
 )
 
 // AuthService handles authentication operations
